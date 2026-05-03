@@ -1,4 +1,4 @@
-var productAll = JSON.parse(localStorage.getItem('products')) || [];
+var productAll = productService.getAll();
 // Doi sang dinh dang tien VND
 function vnd(price) {
     return price.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
@@ -50,7 +50,7 @@ function decreasingNumber(e) {
 //Xem chi tiet san pham
 function detailProduct(index) {
     let modal = document.querySelector('.modal.product-detail');
-    let products = JSON.parse(localStorage.getItem('products'));
+    let products = productService.getAll();
     event.preventDefault();
     let infoProduct = products.find(sp => {
         return sp.id === index;
@@ -122,25 +122,14 @@ function animationCart() {
 
 // Them SP vao gio hang
 function addCart(index) {
-    let currentuser = localStorage.getItem('currentuser') ? JSON.parse(localStorage.getItem('currentuser')) : [];
-    let soluong = document.querySelector('.input-qty').value;
-    let popupDetailNote = document.querySelector('#popup-detail-note').value;
-    let note = popupDetailNote == "" ? "Không có ghi chú" : popupDetailNote;
-    let productcart = {
-        id: index,
-        soluong: parseInt(soluong),
-        note: note
+    const quantity = parseInt(document.querySelector('.input-qty')?.value || 1);
+    const added = cartService.addToCart(index, quantity);
+    if (!added) {
+        uiService.showNotification('Không thể thêm sản phẩm vào giỏ hàng.', 'error');
+        return;
     }
-    let vitri = currentuser.cart.findIndex(item => item.id == productcart.id);
-    if (vitri == -1) {
-        currentuser.cart.push(productcart);
-    } else {
-        currentuser.cart[vitri].soluong = parseInt(currentuser.cart[vitri].soluong) + parseInt(productcart.soluong);
-    }
-    localStorage.setItem('currentuser', JSON.stringify(currentuser));
-    updateAmount();
+    uiService.updateAllCartUI();
     closeModal();
-    // toast({ title: 'Success', message: 'Thêm thành công sản phẩm vào giỏ hàng', type: 'success', duration: 3000 });
 }
 
 // Show gio hang
@@ -164,7 +153,7 @@ function showCart() {
                 </div>
                 <div class="cart-item">
                     <div class="cart-item-img">
-                        <img src="${product.img}" alt="${product.title}" onerror="this.src='./assets/img/placeholder.png'">
+                        <img src="${product.img}" alt="${product.title}" onerror="this.src='assets/img/placeholder.png'">
                     </div>
                  <div class="cart-item-control">
                     <button class="cart-item-delete" onclick="deleteCartItem(${product.id},this)">Xóa</button>
@@ -252,40 +241,27 @@ function updateCartTotal() {
 
 // Lay tong tien don hang
 function getCartTotal() {
-    let currentUser = JSON.parse(localStorage.getItem('currentuser'));
-    let tongtien = 0;
-    if (currentUser != null) {
-        currentUser.cart.forEach(item => {
-            let product = getProduct(item);
-            tongtien += (parseInt(product.soluong) * parseInt(product.price));
-        });
-    }
-    return tongtien;
+    return cartService.getSubtotal();
 }
 
 // Get Product 
 function getProduct(item) {
-    let products = JSON.parse(localStorage.getItem('products'));
-    let infoProductCart = products.find(sp => item.id == sp.id)
-    let product = {
+    let infoProductCart = productService.getById(item.id || item.productId);
+    if (!infoProductCart) return { ...item };
+    return {
         ...infoProductCart,
-        ...item
-    }
-    return product;
+        ...item,
+        quantity: item.quantity || item.soluong || 1
+    };
 }
 
-window.onload = updateAmount();
-window.onload = updateCartTotal();
+window.addEventListener('load', updateAmount);
+window.addEventListener('load', updateCartTotal);
 
 // Lay so luong hang
 
 function getAmountCart() {
-    let currentuser = JSON.parse(localStorage.getItem('currentuser'))
-    let amount = 0;
-    currentuser.cart.forEach(element => {
-        amount += parseInt(element.soluong);
-    });
-    return amount;
+    return cartService.getTotalQuantity();
 }
 
 //Update Amount Cart 
@@ -576,7 +552,7 @@ function checkAdmin() {
     let user = JSON.parse(localStorage.getItem('currentuser'));
     if(user && user.userType == 1) {
         let node = document.createElement(`li`);
-        node.innerHTML = `<a href="./admin.html"><i class="fa-light fa-gear"></i> Quản lý cửa hàng</a>`
+        node.innerHTML = `<a href="admin.html"><i class="fa-light fa-gear"></i> Quản lý cửa hàng</a>`
         document.querySelector('.header-middle-right-menu').prepend(node);
     } 
 }
@@ -721,10 +697,7 @@ function changePassword() {
 }
 
 function getProductInfo(id) {
-    let products = JSON.parse(localStorage.getItem('products'));
-    return products.find(item => {
-        return item.id == id;
-    })
+    return productService.getById(id);
 }
 
 // Quan ly don hang
@@ -739,7 +712,7 @@ function renderOrderProduct() {
         }
     }
     if (arrDonHang.length == 0) {
-        orderHtml = `<div class="empty-order-section"><img src="./assets/img/empty-order.jpg" alt="" class="empty-order-img"><p>Chưa có đơn hàng nào</p></div>`;
+        orderHtml = `<div class="empty-order-section"><img src="assets/img/empty-order.jpg" alt="" class="empty-order-img"><p>Chưa có đơn hàng nào</p></div>`;
     } else {
         arrDonHang.forEach(item => {
             let productHtml = `<div class="order-history-group">`;
@@ -962,7 +935,7 @@ function searchProducts(mode) {
     }
     switch (mode){
         case 0:
-            result = JSON.parse(localStorage.getItem('products'));
+            result = productService.getAll();
             searchInput.value = "";
             categorySelect.value = "Tất cả";
             minPriceInput.value = "";

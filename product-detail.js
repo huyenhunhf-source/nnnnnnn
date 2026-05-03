@@ -164,24 +164,15 @@ function handleAddToCart() {
     }
 
     const quantity = parseInt(document.getElementById('quantity')?.value) || 1;
+    const added = cartService.addToCart(currentProduct.id, quantity);
 
-    // Thêm vào giỏ
-    addToCart({
-        id: currentProduct.id,
-        title: currentProduct.title,
-        price: currentProduct.price,
-        discount: currentProduct.discount,
-        img: currentProduct.img,
-        variants: currentProduct.variants || []
-    }, quantity);
+    if (!added) {
+        showToast('Không thể thêm sản phẩm vào giỏ hàng.', 'error');
+        return;
+    }
 
-    // Cập nhật UI
-    updateCartUI();
-
-    // Hiển thị thông báo
+    uiService.updateAllCartUI();
     showToast('✓ Đã thêm vào giỏ hàng!', 'success');
-
-    // Reset số lượng
     document.getElementById('quantity').value = 1;
 }
 
@@ -198,7 +189,6 @@ function handleBuyNow() {
     const priceDiscount = Math.round(currentProduct.price * (100 - currentProduct.discount) / 100);
     const totalPrice = priceDiscount * quantity;
 
-    // Tạo modal xác nhận
     const modalContent = `
         <div class="p-6">
             <div class="flex justify-between items-center mb-4 border-b pb-3">
@@ -245,21 +235,17 @@ function handleBuyNow() {
 function proceedToBuyNow() {
     const quantity = parseInt(document.getElementById('quantity')?.value) || 1;
 
-    // Thêm vào giỏ
-    addToCart({
-        id: currentProduct.id,
-        title: currentProduct.title,
-        price: currentProduct.price,
-        discount: currentProduct.discount,
-        img: currentProduct.img,
-        variants: currentProduct.variants || []
-    }, quantity);
+    const added = cartService.addToCart(currentProduct.id, quantity);
+    if (!added) {
+        showToast('Không thể thêm sản phẩm vào giỏ hàng.', 'error');
+        return;
+    }
 
-    // Đóng modal
+    localStorage.setItem('checkoutCart', JSON.stringify([{ productId: currentProduct.id, quantity }]));
+
     const cartModal = document.getElementById('cartModal');
     if (cartModal) cartModal.classList.add('hidden');
 
-    // Chuyển hướng đến checkout
     setTimeout(() => {
         window.location.href = 'checkout.html';
     }, 300);

@@ -5,9 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let dataSP = [];
     
-    const listSP = (typeof products !== 'undefined' && products.length > 0) 
-                   ? products 
-                   : (JSON.parse(localStorage.getItem('products')) || []);
+    const listSP = (typeof products !== 'undefined' && products.length > 0)
+                   ? products
+                   : productService.getAll();
 
     if (listSP.length > 0) {
         dataSP = listSP.map(p => {

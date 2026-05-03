@@ -6,20 +6,16 @@
     <title>Thanh Toán</title>
     <link rel="stylesheet" type="text/css" href="topbar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="./assets/css/search.css"/>
-    <link rel="stylesheet" href="./assets/css/main.css">
-    <link rel="stylesheet" href="./assets/css/home-responsive.css">
-    <link rel="stylesheet" href="./assets/font/font-awesome-pro-v6-6.2.0/css/all.min.css"/>
-    <link rel="stylesheet" href="./assets/css/cart.css">
-    <script src="./js/toast-message.js"></script>
-    <script src="./js/checkout.js"></script>
-    <script src="./js/account-management.js"></script>
+    <link rel="stylesheet" href="search.css"/>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="home-responsive.css">
+    <link rel="stylesheet" href="assets/font/font-awesome-pro-v6-6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="cart.css">
+    <!-- Core services will be loaded before checkout logic -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+
+ 
+        
 
         body {
             font-family: 'Be Vietnam Pro', sans-serif;
@@ -680,8 +676,26 @@
 
 <!-- TOAST -->
 <div id="toastContainer"></div>
+<div id="toast"></div>
 
-<script src="./js/initialization.js"></script>
+<!-- ============ CORE SERVICES ============ -->
+<!-- 1. Khởi tạo products từ localStorage hoặc hardcoded -->
+<script src="initialization.js"></script>
+<!-- 2. Product Service - Quản lý dữ liệu sản phẩm -->
+<script src="productService.js"></script>
+<!-- 3. Cart Service - Quản lý giỏ hàng (tối giản/productId + quantity) -->
+<script src="cartService.js"></script>
+<!-- 4. UI Service - Render giỏ hàng, header, checkout -->
+<script src="uiService.js"></script>
+
+<!-- ============ PAGE SPECIFIC ============ -->
+<!-- 5. Thanh toán logic -->
+<script src="checkout.js"></script>
+<!-- 6. Tài khoản -->
+<script src="account-management.js"></script>
+<!-- 7. Toast notification -->
+<script src="toast-message.js"></script>
+
 <script>
     // ============ CHECKOUT LOGIC ============
     let checkoutCart = [];
@@ -707,34 +721,35 @@
     }
 
     function loadProducts() {
-        const productsData = localStorage.getItem('products');
-        if (productsData) {
-            allProducts = JSON.parse(productsData);
-        }
+        allProducts = productService.getAll();
     }
 
     function loadCheckoutCart() {
-    // Ưu tiên kiểm tra buyNowData trước
-    let buyNowData = localStorage.getItem('buyNowData');
-    let checkoutCartData = localStorage.getItem('checkoutCart');
-    
-    if (buyNowData) {
-        checkoutCart = JSON.parse(buyNowData);
-        console.log('Loaded from buyNowData:', checkoutCart);
-    } else if (checkoutCartData) {
-        checkoutCart = JSON.parse(checkoutCartData);
-        console.log('Loaded from checkoutCart:', checkoutCart);
-    } else {
-        // Fallback to regular cart
-        let cartData = localStorage.getItem('cart');
-        checkoutCart = cartData ? JSON.parse(cartData) : [];
-    }
+        let buyNowData = localStorage.getItem('buyNowData');
+        let checkoutCartData = localStorage.getItem('checkoutCart');
+        let rawCart = [];
 
-    if (checkoutCart.length === 0) {
-        alert('Giỏ hàng trống');
-        window.location.href = 'index.html';
+        if (buyNowData) {
+            rawCart = JSON.parse(buyNowData);
+            console.log('Loaded from buyNowData:', rawCart);
+        } else if (checkoutCartData) {
+            rawCart = JSON.parse(checkoutCartData);
+            console.log('Loaded from checkoutCart:', rawCart);
+        } else {
+            rawCart = cartService.getCart();
+            console.log('Loaded from cartService:', rawCart);
+        }
+
+        checkoutCart = rawCart.map(item => ({
+            id: item.id || item.productId,
+            soluong: item.soluong || item.quantity || 1
+        }));
+
+        if (checkoutCart.length === 0) {
+            alert('Giỏ hàng trống');
+            window.location.href = 'index.html';
+        }
     }
-}
 
     function autofillCustomerInfo() {
         const currentUser = JSON.parse(localStorage.getItem('currentuser'));
@@ -750,28 +765,29 @@
         let subtotal = 0;
 
         itemsContainer.innerHTML = checkoutCart.map(item => {
-            const product = allProducts.find(p => p.id === item.id);
+            const productId = item.id || item.productId;
+            const product = productService.getById(productId);
             if (!product) return '';
 
-            const finalPrice = product.price * (1 - product.discount / 100);
-            const itemTotal = finalPrice * item.soluong;
+            const quantity = item.soluong || item.quantity || 1;
+            const finalPrice = ProductService.calculateFinalPrice(product.price, product.discount);
+            const itemTotal = finalPrice * quantity;
             subtotal += itemTotal;
 
             return `
                 <div class="summary-item">
                     <div class="item-img">
-                        <img src="${product.img}" alt="${product.title}" onerror="this.src='./assets/img/placeholder.png'">
+                        <img src="${product.img}" alt="${product.title}" onerror="this.src='assets/img/placeholder.png'">
                     </div>
                     <div class="item-details">
                         <div class="item-name">${product.title}</div>
-                        <div class="item-qty">×${item.soluong}</div>
+                        <div class="item-qty">×${quantity}</div>
                     </div>
                     <div class="item-price">${itemTotal.toLocaleString('vi-VN')}đ</div>
                 </div>
             `;
         }).join('');
 
-        // Calculate shipping
         const shipping = subtotal > 500000 ? 0 : 30000;
         const total = subtotal + shipping;
 
@@ -833,31 +849,29 @@
     }
 
     function placeOrder() {
-        // Validate
         if (!validateForm()) {
             showToast('Vui lòng điền đầy đủ thông tin', 'error');
             return;
         }
 
-        // Get form data
-        const currentUser = JSON.parse(localStorage.getItem('currentuser'));
+        const currentUser = JSON.parse(localStorage.getItem('currentuser')) || {};
         const customerName = document.getElementById('customerName').value.trim();
         const customerPhone = document.getElementById('customerPhone').value.trim();
         const customerAddress = document.getElementById('customerAddress').value.trim();
         const orderNote = document.getElementById('orderNote').value.trim();
 
-        // Calculate totals
         let subtotal = checkoutCart.reduce((sum, item) => {
-            const product = allProducts.find(p => p.id === item.id);
+            const productId = item.id || item.productId;
+            const product = productService.getById(productId);
             if (!product) return sum;
-            const finalPrice = product.price * (1 - product.discount / 100);
-            return sum + (finalPrice * item.soluong);
+            const quantity = item.soluong || item.quantity || 1;
+            const finalPrice = ProductService.calculateFinalPrice(product.price, product.discount);
+            return sum + (finalPrice * quantity);
         }, 0);
 
         const shipping = subtotal > 500000 ? 0 : 30000;
         const total = subtotal + shipping;
 
-        // Create order
         const order = {
             id: 'ORD' + Date.now(),
             createdAt: new Date().toISOString(),
@@ -872,7 +886,10 @@
                 note: orderNote,
                 email: currentUser.email || ''
             },
-            items: checkoutCart,
+            items: checkoutCart.map(item => ({
+                id: item.id || item.productId,
+                soluong: item.soluong || item.quantity || 1
+            })),
             subtotal: subtotal,
             shipping: shipping,
             total: total,
@@ -880,29 +897,26 @@
             paymentMethod: selectedPaymentMethod
         };
 
-        // Show loading
         showLoading(true);
 
         setTimeout(() => {
-            // Save order to localStorage
             let orders = localStorage.getItem('orders');
             orders = orders ? JSON.parse(orders) : [];
             orders.push(order);
             localStorage.setItem('orders', JSON.stringify(orders));
 
-            // Clear checkout cart
             localStorage.removeItem('checkoutCart');
-            localStorage.removeItem('cart');
+            cartService.clearCart();
 
-            // Update user cart in localStorage
-            currentUser.cart = [];
-            localStorage.setItem('currentuser', JSON.stringify(currentUser));
+            if (currentUser.cart) {
+                currentUser.cart = [];
+                localStorage.setItem('currentuser', JSON.stringify(currentUser));
+            }
 
             showLoading(false);
             showToast('Đặt hàng thành công!', 'success');
 
             setTimeout(() => {
-                // Redirect to order detail
                 localStorage.setItem('selectedOrder', JSON.stringify(order));
                 window.location.href = 'order-detail.html';
             }, 1500);

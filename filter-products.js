@@ -17,7 +17,7 @@ function showCategory(category) {
 
 // Load and display products based on selected category and price range
 function loadProductsByCategory(category) {
-    const products = JSON.parse(localStorage.getItem('products')) || [];
+    const products = productService.getAll();
     
     // Filter by category and price range
     const filteredProducts = products.filter(product => {
@@ -115,8 +115,7 @@ function setupPriceFilters() {
 
 // Open product detail modal
 function openProductDetail(productId) {
-    const products = JSON.parse(localStorage.getItem('products')) || [];
-    const product = products.find(p => p.id === productId);
+    const product = productService.getById(productId);
     
     if (!product) return;
 
@@ -174,16 +173,13 @@ function openProductDetail(productId) {
 
 // Add to cart
 function addToCart(productId) {
-    const products = JSON.parse(localStorage.getItem('products')) || [];
-    const product = products.find(p => p.id === productId);
-    
+    const product = productService.getById(productId);
     if (!product) return;
 
     const quantity = parseInt(document.getElementById('quantity-input')?.value) || 1;
     let finalPrice = product.price;
     let variantLabel = '';
 
-    // Calculate final price with variant
     const variantSelect = document.getElementById('variant-select');
     if (variantSelect) {
         const selectedIndex = variantSelect.value;
@@ -192,42 +188,21 @@ function addToCart(productId) {
         variantLabel = ` - ${variant.label}`;
     }
 
-    const cartItem = {
-        id: productId,
-        title: product.title + variantLabel,
-        price: finalPrice,
-        quantity: quantity,
-        img: product.img
-    };
-
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    
-    // Check if product already exists in cart
-    const existingItem = cart.find(item => item.id === productId && item.title === cartItem.title);
-    if (existingItem) {
-        existingitem.soluong += quantity;
-    } else {
-        cart.push(cartItem);
+    const added = cartService.addToCart(productId, quantity);
+    if (!added) {
+        showToast('Không thể thêm sản phẩm vào giỏ hàng', 'error');
+        return;
     }
 
-    localStorage.setItem('cart', JSON.stringify(cart));
-    
-    // Close modal
     const modal = document.querySelector('.modal.product-detail');
     if (modal) modal.style.display = 'none';
-    
-    // Show toast notification
-    showToast('success', 'Thành công', 'Đã thêm sản phẩm vào giỏ hàng');
-    
-    // Update cart count
-    updateCartCount();
+    showToast('Đã thêm sản phẩm vào giỏ hàng', 'success');
+    uiService.updateCartBadge();
 }
 
 // Update cart count display
 function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    const totalItems = cart.reduce((sum, item) => sum + item.soluong, 0);
-    
+    const totalItems = cartService.getTotalQuantity();
     const countElement = document.querySelector('.count-product-cart');
     if (countElement) {
         countElement.textContent = totalItems;

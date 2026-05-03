@@ -68,8 +68,8 @@ function showOrderHistory() {
             orders.forEach((order, index) => {
                 const orderDate = new Date(order.date).toLocaleDateString('vi-VN');
                 const totalPrice = order.items.reduce((sum, item) => {
-                    const product = JSON.parse(localStorage.getItem('products')).find(p => p.id === item.id);
-                    return sum + (product.price * item.soluong);
+                    const product = productService.getById(item.id);
+                    return sum + ((product?.price || 0) * item.soluong);
                 }, 0);
                 
                 ordersHTML += `
@@ -85,7 +85,7 @@ function showOrderHistory() {
                         </div>
                         <div class="order-items">
                             ${order.items.map(item => {
-                                const product = JSON.parse(localStorage.getItem('products')).find(p => p.id === item.id);
+                                const product = productService.getById(item.id);
                                 return `
                                     <div class="order-item-detail">
                                         <img src="${product.img}" alt="${product.title}">
@@ -287,8 +287,8 @@ function showOrderDetail(orderIndex) {
     const order = currentUser.orders[orderIndex];
     const orderDate = new Date(order.date).toLocaleDateString('vi-VN');
     const totalPrice = order.items.reduce((sum, item) => {
-        const product = JSON.parse(localStorage.getItem('products')).find(p => p.id === item.id);
-        return sum + (product.price * item.soluong);
+        const product = productService.getById(item.id);
+        return sum + ((product?.price || 0) * item.soluong);
     }, 0);
 
     let detailHTML = `
@@ -320,8 +320,8 @@ function showOrderDetail(orderIndex) {
                     </thead>
                     <tbody>
                         ${order.items.map(item => {
-                            const product = JSON.parse(localStorage.getItem('products')).find(p => p.id === item.id);
-                            const itemTotal = product.price * item.soluong;
+                            const product = productService.getById(item.id);
+                            const itemTotal = (product?.price || 0) * item.soluong;
                             return `
                                 <tr>
                                     <td>${product.title}</td>
@@ -481,7 +481,7 @@ function normalizeCartItem(item) {
         title: item.title || 'Sản phẩm không xác định',
         price: Number(item.price) || 0,
         discount: Number(item.discount) || 0,
-        img: item.img || './assets/img/placeholder.png',
+        img: item.img || 'assets/img/placeholder.png',
         soluong: Number(item.soluong || item.soluong || 1),
         variants: item.variants || []
     };
@@ -495,10 +495,16 @@ function normalizeCartItem(item) {
  */
 function getCart() {
     try {
-        const cart = localStorage.getItem(CART_STORAGE_KEY);
-        const items = cart ? JSON.parse(cart) : [];
-        // Chuẩn hóa tất cả items
-        return items.map(normalizeCartItem);
+        const enriched = cartService.enrichCart();
+        return enriched.map(item => ({
+            id: item.id,
+            title: item.title,
+            price: item.price,
+            discount: item.discount,
+            img: item.img,
+            soluong: item.quantity,
+            variants: item.variants || []
+        }));
     } catch (error) {
         console.error('Lỗi khi lấy giỏ hàng:', error);
         return [];
@@ -511,8 +517,11 @@ function getCart() {
  */
 function setCart(cart) {
     try {
-        const normalizedCart = cart.map(normalizeCartItem);
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(normalizedCart));
+        const normalized = cart.map(item => ({
+            productId: parseInt(item.productId || item.id),
+            quantity: Math.max(1, parseInt(item.quantity || item.soluong || 1))
+        }));
+        cartService.setCart(normalized);
     } catch (error) {
         console.error('Lỗi khi lưu giỏ hàng:', error);
     }
@@ -525,30 +534,22 @@ function setCart(cart) {
  * @returns {boolean} Thành công hay không
  */
 function addToCart(product, quantity = 1) {
-    if (!product || !product.id) {
+    let productId;
+
+    if (typeof product === 'object' && product !== null) {
+        productId = parseInt(product.productId || product.id);
+        quantity = Number(quantity || product.quantity || product.soluong || 1);
+    } else {
+        productId = parseInt(product);
+        quantity = Number(quantity) || 1;
+    }
+
+    if (!productId) {
         console.error('Sản phẩm không hợp lệ');
         return false;
     }
 
-    let cart = getCart();
-    quantity = Number(quantity) || 1;
-
-    // Tìm sản phẩm trong giỏ
-    const existingItem = cart.find(item => item.id === product.id);
-
-    if (existingItem) {
-        // Cộng số lượng nếu đã tồn tại
-        existingItem.soluong += quantity;
-    } else {
-        // Thêm sản phẩm mới
-        cart.push(normalizeCartItem({
-            ...product,
-            soluong: quantity
-        }));
-    }
-
-    setCart(cart);
-    return true;
+    return cartService.addToCart(productId, quantity);
 }
 
 /**
@@ -557,16 +558,7 @@ function addToCart(product, quantity = 1) {
  * @returns {boolean} Thành công hay không
  */
 function removeFromCart(productId) {
-    let cart = getCart();
-    const initialLength = cart.length;
-    
-    cart = cart.filter(item => item.id !== productId);
-
-    if (cart.length < initialLength) {
-        setCart(cart);
-        return true;
-    }
-    return false;
+    return cartService.removeFromCart(productId);
 }
 
 /**
@@ -576,28 +568,14 @@ function removeFromCart(productId) {
  * @returns {boolean} Thành công hay không
  */
 function updateQuantity(productId, newQuantity) {
-    newQuantity = Number(newQuantity) || 1;
-    
-    if (newQuantity < 1) {
-        return removeFromCart(productId);
-    }
-
-    let cart = getCart();
-    const item = cart.find(i => i.id === productId);
-
-    if (item) {
-        item.soluong = newQuantity;
-        setCart(cart);
-        return true;
-    }
-    return false;
+    return cartService.updateQuantity(productId, newQuantity);
 }
 
 /**
  * Xóa toàn bộ giỏ hàng
  */
 function clearCart() {
-    setCart([]);
+    cartService.clearCart();
 }
 
 // ============ CART CALCULATION FUNCTIONS ============
@@ -617,8 +595,7 @@ function calculateFinalPrice(price, discount) {
  * @returns {number} Tổng số lượng
  */
 function getTotalQuantity() {
-    const cart = getCart();
-    return cart.reduce((sum, item) => sum + (item.soluong || 0), 0);
+    return cartService.getTotalQuantity();
 }
 
 /**
@@ -626,11 +603,7 @@ function getTotalQuantity() {
  * @returns {number} Tổng tiền
  */
 function getCartSubtotal() {
-    const cart = getCart();
-    return cart.reduce((sum, item) => {
-        const finalPrice = calculateFinalPrice(item.price, item.discount);
-        return sum + (finalPrice * (item.soluong || 0));
-    }, 0);
+    return cartService.getSubtotal();
 }
 
 /**
@@ -648,9 +621,7 @@ function getShippingFee(isDelivery = true) {
  * @returns {number} Tổng tiền
  */
 function getCartTotal(isDelivery = true) {
-    const subtotal = getCartSubtotal();
-    const shipping = getShippingFee(isDelivery);
-    return subtotal + shipping;
+    return cartService.getTotal(isDelivery);
 }
 
 // ============ UI UPDATE FUNCTIONS ============
@@ -659,21 +630,14 @@ function getCartTotal(isDelivery = true) {
  * Cập nhật tất cả UI liên quan đến giỏ hàng
  */
 function updateCartUI() {
-    updateCartCount();
-    updateCartDisplay();
-    updateCheckoutUI();
+    uiService.updateAllCartUI();
 }
 
 /**
  * Cập nhật số lượng hiển thị trên icon giỏ hàng
  */
 function updateCartCount() {
-    const totalQty = getTotalQuantity();
-    const cartCountElements = document.querySelectorAll('.count-product-cart');
-    
-    cartCountElements.forEach(el => {
-        el.textContent = totalQty;
-    });
+    uiService.updateCartBadge();
 }
 
 /**
@@ -717,7 +681,7 @@ function updateCartDisplay() {
                 </div>
                 <div class="cart-item">
                     <div class="cart-item-img">
-                        <img src="${item.img}" alt="${item.title}" onerror="this.src='./assets/img/placeholder.png'">
+                        <img src="${item.img}" alt="${item.title}" onerror="this.src='assets/img/placeholder.png'">
                     </div>
                     <div class="cart-item-control">
                         <button class="cart-item-delete" onclick="removeFromCart(${item.id}); updateCartUI();">Xóa</button>

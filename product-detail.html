@@ -6,16 +6,16 @@
   <title>Trang chi tiết sản phẩm</title>
   <link rel="stylesheet" type="text/css" href="topbar.css" /> 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="./assets/css/search.css"/>
-  <link rel="stylesheet" href="./assets/css/main.css">
-  <link rel="stylesheet" href="./assets/css/product-detail.css"/>  
-  <link rel="stylesheet" href="./assets/css/home-responsive.css">
-  <link rel="stylesheet" href="./assets/font/font-awesome-pro-v6-6.2.0/css/all.min.css"/>
-  <link rel="stylesheet" href="./assets/css/account-management.css"/>
-  <link rel="stylesheet" href="./assets/css/product-list.css"/>
-  <script src="./js/notifition.js"></script>
+  <link rel="stylesheet" href="search.css"/>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="product-detail.css"/>  
+  <link rel="stylesheet" href="home-responsive.css">
+  <link rel="stylesheet" href="assets/font/font-awesome-pro-v6-6.2.0/css/all.min.css"/>
+  <link rel="stylesheet" href="account-management.css"/>
+  <link rel="stylesheet" href="product-list.css"/>
+  <script src="ls -la /workspaces/nnnnnnn/*.jsnotifition.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="./assets/css/cart.css">
+  <link rel="stylesheet" href="cart.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
     <div class="header-main">
         <!-- LOGO -->
         <div class="logo">
-    <img src="../images/LOGO3.png" alt="logo">
+    <img src=".images/LOGO3.png" alt="logo">
   </div>
   <div class="search-box position-relative">
     <i class="fa fa-search"></i>
@@ -56,7 +56,7 @@
         </div>
     </div>
   </div>
-  <script src="./js/search.js"></script>
+  <script src="search.js"></script>
   <div>
     <div class="header-middle-right">
       <ul class="header-middle-right-list">
@@ -262,8 +262,12 @@
         </div>
         <!-- BUTTONS -->
         <div class="action-buttons">
-          <button class="btn-add-cart" id="addCartBtn"><i class="fa-light fa-basket-shopping"></i> THÊM VÀO GIỎ</button>
-          <button class="btn-buy-now" id="buyNowBtn"><i class="fa-light fa-zap"></i> MUA NGAY</button>
+          <button class="btn-add-cart" id="addCartBtn">
+              <i class="fa-light fa-basket-shopping"></i> Thêm vào giỏ
+          </button>
+          <button class="btn-buy-now" id="buyNowBtn">
+              Mua ngay
+          </button>
         </div>
         <!-- VOUCHER -->
         <div class="voucher-section">
@@ -455,7 +459,7 @@
 
           <!-- Cột 1: Logo + thông tin -->
           <div class="footer-col company">
-              <img src="../images/LOGO.png" alt="Guardian" class="logo">
+              <img src=".images/LOGO.png" alt="Guardian" class="logo">
 
               <p><b>CÔNG TY TNHH MTV THƯƠNG MẠI <BR> VÀ ĐẦU TƯ LIÊN Á CHÂU</b></p>
               <p>Giấy chứng nhận đăng ký doanh <BR> nghiệp số 0310618188</p>
@@ -472,30 +476,30 @@
 
       <div class="social-icons">
       <a href="https://www.facebook.com/guardianvn" target="_blank">
-          <img src="../images/FB.JPG">
+          <img src=".images/FB.JPG">
       </a>
 
       <a href="https://www.instagram.com/guardianvn" target="_blank">
-          <img src="../images/IG.JPG">
+          <img src=".images/IG.JPG">
       </a>
 
       <a href="https://www.youtube.com/@guardianvietnam" target="_blank">
-          <img src="../images/YT.JPG">
+          <img src=".images/YT.JPG">
       </a>
 
       <a href="https://www.tiktok.com/@guardianvietnam" target="_blank">
-          <img src="../images/TT.jpg">
+          <img src=".images/TT.jpg">
       </a>
   </div>
 
   </div>
 
               <h3>Tải App Ngay</h3>
-              <img src="../images/QR.JPG" class="qr">
+              <img src=".images/QR.JPG" class="qr">
 
               <div class="app">
-                  <a href="#"><img src="../images/ggplay_logo.png"></a>
-                  <a href="#"><img src="../images/appstore.png"></a>
+                  <a href="#"><img src=".images/ggplay_logo.png"></a>
+                  <a href="#"><img src=".images/appstore.png"></a>
               </div>
           </div>
 
@@ -704,19 +708,21 @@ document.getElementById('buyNowBtn').addEventListener('click', () => {
 function proceedToBuyNow() {
     const quantity = parseInt(document.getElementById('quantity').value);
     
-    // TẠO MẢNG CHỈ CHỨA 1 SẢN PHẨM NÀY
     const buyNowItem = [{ 
         id: product.id, 
         soluong: quantity, 
         note: '' 
     }];
     
+    // Lưu tạm vào localStorage với tên 'buyNowData'
     localStorage.setItem('buyNowData', JSON.stringify(buyNowItem));
+    localStorage.removeItem('checkoutCart'); // Xóa giỏ hàng thường
     
+    // Đóng Popup
     document.getElementById('cartModal').classList.add('hidden');
     
-    const checkoutPage = document.querySelector('.checkout-page');
-    if(checkoutPage) checkoutPage.classList.add('active'); 
+    // Chuyển hướng đến trang checkout
+    window.location.href = 'checkout.html';
 }
     function increaseQty() {
       let qty = document.getElementById('quantity');
@@ -944,13 +950,32 @@ function proceedToBuyNow() {
   })();
 </script>
     <!-- ============ TOAST CONTAINER ============ -->
-    <script src="./js/initialization.js"></script>
-    <script src="./js/product-detail.js"></script>
-    <script src="./js/filter-products.js"></script>
-    <script src="./js/qutri.js"></script>
-    <script src="./js/account-management.js"></script>
-    <script src="./js/checkout.js"></script>
-    <script src="./js/toast-message.js"></script>
-    <script src="./js/product-list.js"></script>
+    <div id="toast"></div>
+
+    <!-- ============ CORE SERVICES ============ -->
+    <!-- 1. Khởi tạo products từ localStorage hoặc hardcoded -->
+    <script src="initialization.js"></script>
+    <!-- 2. Product Service - Quản lý dữ liệu sản phẩm -->
+    <script src="productService.js"></script>
+    <!-- 3. Cart Service - Quản lý giỏ hàng (tối giản/productId + quantity) -->
+    <script src="cartService.js"></script>
+    <!-- 4. UI Service - Render giỏ hàng, header, checkout -->
+    <script src="uiService.js"></script>
+    <!-- 5. Chi tiết sản phẩm -->
+    <script src="product-detail.js"></script>
+    <!-- 6. Filter sản phẩm -->
+    <script src="filter-products.js"></script>
+    <!-- 7. Quản lý chung (modal, auth) -->
+    <script src="qutri.js"></script>
+    <!-- 7b. Cart override (temporary patch for qutri) -->
+    <script src="qutri-cart-override.js"></script>
+    <!-- 8. Tài khoản -->
+    <script src="account-management.js"></script>
+    <!-- 9. Checkout logic -->
+    <script src="checkout.js"></script>
+    <!-- 10. Toast notification -->
+    <script src="toast-message.js"></script>
+    <!-- 11. Danh sách sản phẩm -->
+    <script src="product-list.js"></script>
 </body>
 </html>

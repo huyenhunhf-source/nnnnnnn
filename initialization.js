@@ -1,11 +1,9 @@
 var products = []; 
 
 function createProduct() {
-    // Nếu chưa có dữ liệu trong máy, mới lấy danh sách này
-    if (localStorage.getItem('products') == null) {
-        products = [
-/* ===== 1–15: CHĂM SÓC DA MẶT ===== */
-{id:1,title:"Kem chống nắng Anessa",category:"Chăm sóc da mặt",img:"./assets/img/sp1.png",price:350000,discount:15,rating:4.9,sold:3200,variants: [
+    if (!localStorage.getItem('products')) {
+        const productsData = [
+            {id:1,title:"Kem chống nắng Anessa",category:"Chăm sóc da mặt",img:"./assets/img/sp1.png",price:350000,discount:15,rating:4.9,sold:3200,variants: [
         { label: "Tuýp 60ml", addPrice: 0 },      // Giá không đổi
         { label: "Tuýp 90ml", addPrice: 150000 }, // Cộng thêm 150k
         { label: "Dạng xịt", addPrice: 50000 }     // Cộng thêm 50k
@@ -191,46 +189,29 @@ function createProduct() {
         sold: 560,
         description: "Dưỡng môi mềm mịn, ngăn ngừa khô nứt suốt ngày dài."
     }
-
-];
-localStorage.setItem('products', JSON.stringify(products));
+        ];
+        
+        localStorage.setItem('products', JSON.stringify(productsData));
+        products = productsData;
     } else {
-        // Nếu máy đã có dữ liệu rồi thì lấy ra dùng
         products = JSON.parse(localStorage.getItem('products'));
     }
 }
-// Create admin account 
+
 function createAdminAccount() {
     let accounts = localStorage.getItem("accounts");
     if (!accounts) {
-        accounts = [];
-        accounts.push({
-            fullname: "abc",
-            phone: "11223344",
-            password: "123456",
-            address: '',
-            email: '',
-            status: 1,
-            join: new Date(),
-            cart: [],
-            userType: 1
-        })
-        accounts.push({
-            fullname: "aaa",
+        const adminAccount = {
             phone: "0123456789",
-            password: "123456",
-            address: '',
-            email: '',
-            status: 1,
-            join: new Date(),
-            cart: [],
-            userType: 1
-        })
-        localStorage.setItem('accounts', JSON.stringify(accounts));
+            password: "admin123",
+            name: "Admin",
+            role: "admin"
+        };
+        localStorage.setItem("accounts", JSON.stringify([adminAccount]));
     }
 }
 
-    createProduct();
-    createAdminAccount();
+createProduct();
+createAdminAccount();
 
 const listSP = window.allProducts || JSON.parse(localStorage.getItem('products')) || [];
