@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ</title>  
+  <script src="./js/initialization.js"></script>
+  <link rel="stylesheet" type="text/css" href="topbar.css" /> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="./assets/css/search.css"/>
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/css/product-detail.css"/>  
+  <link rel="stylesheet" href="./assets/css/home-responsive.css">
+  <link rel="stylesheet" href="./assets/font/font-awesome-pro-v6-6.2.0/css/all.min.css"/>
+  <link rel="stylesheet" href="./assets/css/account-management.css"/>
+  <link rel="stylesheet" href="./assets/css/product-list.css"/>
+  <script src="./js/notifition.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/css/cart.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+ 
+    
+</head>
+<body>
+<div class="top-bar">
+    <div class="top-bar-content">
+        IP25K - GIẢM NGAY 25K CHO ĐƠN HÀNG 99K 
+        NHẬP MÃ T04FREESHIP20K - GIẢM NGAY 20K
+    </div>
+</div>
+<div>
+  <div class="header">
+    <!-- MENU TRÊN -->
+    <!-- MAIN -->
+    <div class="header-main">
+        <!-- LOGO -->
+        <div class="logo">
+    <img src="../images/LOGO3.png" alt="logo">
+  </div>
+  <div class="search-box position-relative">
+    <i class="fa fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm..." autocomplete="off">
+    <div id="searchDropdown" class="search-dropdown">
+        <div id="boxSP">
+            <h4>TỪ KHÓA GỢI Ý</h4>
+            <ul id="listTuKhoa" class="suggested-keywords" style="margin-bottom: 20px;"></ul>
+            
+            <h4>SẢN PHẨM LIÊN QUAN</h4>
+            <div id="listSanPham" class="search-product-list"></div>
+        </div>
+        <div id="boxTH" style="display:none; margin-top: 15px;">
+            <h4>THƯƠNG HIỆU NỔI BẬT</h4>
+            <div id="listThuongHieu" class="search-brand-tags"></div>
+        </div>
+    </div>
+  </div>
+  <script src="./js/search.js"></script>
+  <div>
+    <div class="header-middle-right">
+      <ul class="header-middle-right-list">
+            <li class="header-middle-right-item dropdown">
+              <i class="fa-light fa-user"></i>
+              <div class="auth-container">
+                <span class="text-tk">Tài khoản <i class="fa-sharp fa-solid fa-caret-down"></i></span>
+              </div>
+              <ul class="header-middle-right-menu">
+                <li><a id="login" href="javascript:;"><i class="fa-light fa-right-to-bracket"></i> Đăng nhập</a></li>
+                <li><a id="signup" href="javascript:;"><i class="fa-light fa-user-plus"></i> Đăng ký</a></li>
+              </ul>
+            </li>
+            <li class="header-middle-right-item" onclick="openCart()">
+              <div class="cart-icon-menu">
+                <i class="fa-light fa-basket-shopping"></i>
+                <span class="count-product-cart">0</span>
+              </div>
+              <span>Giỏ hàng</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal signup-login">
+        <div class="modal-container">
+          <button class="form-close" onclick="closeModal()"><i class="fa-sharp fa-solid fa-xmark"></i></button>
+          <div class="forms mdl-cnt">
+            <div class="form-content sign-up">
+        <h3 class="form-title">Đăng ký tài khoản</h3>
+        <p class="form-description">Đăng ký thành viên để mua hàng và nhận những ưu đãi đặc biệt từ chúng tôi </p>
+        <form action="" class="signup-form">
+          <div class="form-group">
+            <label for="fullname" class="form-label">Tên đầy đủ</label>
+            <input id="fullname" name="fullname" type="text" placeholder="VD: Nhật Sinh" class="form-control">
+            <span class="form-message-name form-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone" class="form-label">Số điện thoại</label>
+            <input id="phone" name="phone" type="text" placeholder="Nhập số điện thoại" class="form-control">
+            <span class="form-message-phone form-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Mật khẩu</label>
+            <input id="password" name="password" type="password" placeholder="Nhập mật khẩu" class="form-control">
+            <span class="form-message-password form-message"></span>
+          </div>
+          <div class="form-group">
+            <label for="password_confirmation" class="form-label">Nhập lại mật khẩu</label>
+            <input id="password_confirmation" name="password_confirmation" placeholder="Nhập lại mật khẩu" type="password" class="form-control">
+            <span class="form-message-password-confi form-message"></span>
+          </div>
+          <div class="form-group">
+            <input class="checkbox" name="checkbox" required="" type="checkbox" id="checkbox-signup">
+            <label for="checkbox-signup" class="form-checkbox"><a href="#"title="Tôi đồng ý với chính sách trang web" target="_blank">Tôi đồng ý với chính sách trang web</a></label>
+            <p class="form-message-checkbox form-message"></p>
+          </div>
+          <button class="form-submit" id="signup-button">Đăng ký</button>
+        </form>
+        <p class="change-login">Bạn đã có tài khoản ? <a href="javascript:;" class="login-link">Đăng nhập ngay</a></p>
+      </div>
+      <div class="form-content login">
+        <h3 class="form-title">Đăng nhập tài khoản</h3>
+        <p class="form-description">Đăng nhập thành viên để mua hàng và nhận những ưu đãi đặc biệt từ chúngtôi</p>
+        <form action="" class="login-form">
+          <div class="form-group">
+            <label for="phone" class="form-label">Số điện thoại</label>
+            <input id="phone-login" name="phone" type="text" placeholder="Nhập số điện thoại" class="form-control">
+            <span class="form-message phonelog"></span>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Mật khẩu</label>
+            <input id="password-login" name="password" type="password" placeholder="Nhập mật khẩu" class="form-control">
+            <span class="form-message-check-login form-message"></span>
+          </div>
+          <button class="form-submit" id="login-button">Đăng nhập</button>
+        </form>
+        <p class="change-login">Bạn chưa có tài khoản ? <a href="javascript:;" class="signup-link">Đăng kí ngay</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-cart">
+  <div class="cart-container">
+    <div class="cart-header">
+        <h3 class="cart-header-title"><i class="fa-light fa-basket-shopping"></i> Giỏ hàng của bạn</h3>
+        <button class="cart-close" onclick="closeCart()"><i class="fa-sharp fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body">
+        <div class="gio-hang-trong">
+            <i class="fa-thin fa-cart-xmark"></i>
+            <p>Không có sản phẩm nào trong giỏ hàng của bạn</p>
+        </div>
+        <ul class="cart-list">
+        </ul>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total-price">
+            <p class="text-tt">Tổng tiền:</p>
+            <p class="text-price">0đ</p>
+        </div>
+        <div class="cart-footer-payment">
+            <button class="them-mon"><i class="fa-regular fa-plus"></i> Thêm món</button>
+            <button class="thanh-toan disabled">Thanh toán</button>
+        </div>
+    </div>
+  </div>
+</div>
+</div>
+  <header class="header-nav">
+    <div class="nav-container">
+        <div class="nav-item-wrap">
+            <a href="topbar.html" class="nav-item"><i class="fa-solid fa-house"></i> TRANG CHỦ</a>
+        </div>
+        <div class="nav-item-wrap">
+            <a href="khuyenmai.html?promo=sale-50" class="nav-item">🔥 KHUYẾN MÃI HOT 🔥 <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+            <div class="simple-dropdown">
+                <ul>
+                    <li><a href="khuyenmai.html#top-sales">Sale Xập Xình</a></li>
+                    <li><a href="khuyenmai.html#mua-la-co-qua">Mua là có quà</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="nav-item-wrap">
+            <a href="index.html" class="nav-item">SẢN PHẨM <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+            <div class="simple-dropdown">
+                <ul>
+                        <li><a href="index.html?category=Nước%20hoa">Nước hoa</a></li>
+                        <li><a href="index.html?category=Chăm%20sóc%20cơ%20thể">Chăm sóc cơ thể</a></li>
+                        <li><a href="index.html?category=Chăm%20sóc%20tóc">Chăm sóc tóc</a></li>
+                        <li><a href="index.html?category=Chăm%20sóc%20da%20mặt">Chăm sóc da mặt</a></li>
+                         <li><a href="index.html?category=Trang%20điểm">Trang điểm</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="nav-item-wrap">
+            <a href="Trangtv.html" class="nav-item">GIỚI THIỆU</a>
+        </div>
+        <div class="nav-item-wrap">
+            <a href="lien-he.html" class="nav-item">LIÊN HỆ</a>
+        </div>
+        </header>
+</div>
+
+<!--BANNER-->
+<div class="hero-section">
+    <div class="hero-slider">
+        <div class="hero-track" id="heroTrack">
+
+            <!-- SLIDE 1 (2 ảnh) -->
+             <div class="hero-slide">
+                <img src="../images/banner11.jpg" class="full-banner">
+            </div>
+
+            <!-- SLIDE 2 (1 ảnh full) -->
+            <div class="hero-slide">
+                <img src="../images/BN.jpg">
+                <img src="../images/83e16d495595b912c25271aa99140d20.jpg">
+            </div>
+        </div>
+    </div>
+</div>
+
+<STYLE>
+.hero-slider {
+    overflow: hidden;
+    width: 100%;
+}
+
+.hero-track {
+    display: flex;
+    transition: 0.5s;
+}
+
+/* mỗi slide */
+.hero-slide {
+    min-width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+/* ảnh mặc định (slide 1) */
+.hero-slide img {
+    width: 50%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* slide 2 full */
+.full-banner {
+    width: 100% !important;
+}
+</STYLE>
+
+
+<script>
+let heroIndex = 0;
+
+setInterval(() => {
+    heroIndex++;
+
+    if (heroIndex > 1) heroIndex = 0;
+
+    document.getElementById("heroTrack").style.transform =
+        "translateX(" + (-heroIndex * 100) + "%)";
+}, 3000);
+</script>
+
+
+
+<!-- ĐẠI TIỆC ƯU ĐÃI-->
+ <style>
+    /* Nhúng Font chữ để đảm bảo tiêu đề đẹp như mẫu */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Roboto:wght@400;700&display=swap');
+
+    .dtud-container-wrapper {
+        width: 100%;
+        background-color: #fff; /* Nền trắng sạch sẽ */
+        padding: 50px 0;
+        clear: both; /* Chống tràn từ các phần phía trên */
+    }
+
+    .dtud-inner {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 0 15px;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+
+    /* 1. Header: Tiêu đề và Nút Xem tất cả */
+    .dtud-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .dtud-title-text {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 26px;
+        color: #333;
+        text-transform: uppercase;
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .dtud-link-all {
+        background-color: #ff6b00; /* Màu cam Guardian */
+        color: #ffffff !important;
+        padding: 10px 25px;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 14px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .dtud-link-all:hover {
+        background-color: #e66000;
+        transform: scale(1.05);
+    }
+
+    /* 2. Khối 3 Banner Khuyến Mãi (Mua là có quà) */
+    .dtud-banners-row {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important; /* Ép 3 cột tăm tắp */
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .dtud-promo-item {
+        width: 100%;
+        height: 220px;
+        border-radius: 12px;
+        overflow: hidden;
+        display: block;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .dtud-promo-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .dtud-promo-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Chống móp méo ảnh banner */
+    }
+
+    /* 3. Lưới 5 Sản Phẩm Bán Chạy */
+    .dtud-products-row {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr) !important; /* Ép 5 cột trên 1 hàng */
+        gap: 15px;
+    }
+
+    /* Thẻ sản phẩm (Link) */
+    .dtud-product-card {
+        background: #ffffff;
+        border: 1px solid #f0f0f0;
+        border-radius: 10px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    .dtud-product-card:hover {
+        border-color: #ff6b00;
+        box-shadow: 0 8px 20px rgba(255, 107, 0, 0.1);
+    }
+
+    /* Khung ảnh sản phẩm */
+    .dtud-img-frame {
+        width: 100%;
+        height: 160px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dtud-img-frame img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain; /* Giữ nguyên dáng chai mỹ phẩm */
+    }
+
+    /* Nội dung chữ */
+    .dtud-p-brand {
+        font-size: 11px;
+        color: #999;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .dtud-p-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #333;
+        height: 38px;
+        overflow: hidden;
+        line-height: 1.4;
+        margin-bottom: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    .dtud-p-stars {
+        color: #ffb400;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* Giá tiền */
+    .dtud-price-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto; /* Đẩy giá xuống đáy thẻ */
+    }
+
+    .dtud-price-now {
+        color: #ee2624;
+        font-weight: 800;
+        font-size: 16px;
+    }
+
+    .dtud-price-old {
+        color: #bbb;
+        text-decoration: line-through;
+        font-size: 11px;
+    }
+
+    .dtud-sale-tag {
+        background-color: #ee2624;
+        color: #fff;
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px 5px;
+        border-radius: 3px;
+    }
+</style>
+
+<div class="dtud-container-wrapper">
+    <div class="dtud-inner">
+        
+        <div class="dtud-header">
+            <h2 class="dtud-title-text">Đại Tiệc Ưu Đãi</h2>
+            <a href="Khuyenmai.html" class="dtud-link-all" target="_blank">XEM TẤT CẢ ></a>
+        </div>
+
+        <div class="dtud-banners-row">
+            <a href="link-khuyen-mai-1.html" class="dtud-promo-item">
+                <img src="../images/111.jpg">
+            </a>
+            <a href="link-khuyen-mai-2.html" class="dtud-promo-item">
+                <img src="../images/222.jpg" alt="Promo 2">
+            </a>
+            <a href="link-khuyen-mai-3.html" class="dtud-promo-item">
+                <img src="../images/333.jpg" alt="Promo 3">
+            </a>
+        </div>
+
+        <div class="dtud-products-row">
+            
+            <a href="product-detail.html?id=101" class="dtud-product-card" target="_blank">
+                <div class="dtud-img-frame">
+                    <img src="../images/uu dai1.jpg" alt="product">
+                </div>
+                <div class="dtud-p-brand">BLACKMORES</div>
+                <div class="dtud-p-name">Viên Uống Tinh Dầu Hoa Anh Thảo Blackmores</div>
+                <div class="dtud-p-stars">★★★★★ <span style="color:#999; font-weight:normal;">5</span></div>
+                <div class="dtud-price-group">
+                    <span class="dtud-price-now">775,000</span>
+                    <span class="dtud-price-old">969.000</span>
+                    <span class="dtud-sale-tag">-20%</span>
+                </div>
+            </a>
+
+            <a href="102.html" class="dtud-product-card" target="_blank">
+                <div class="dtud-img-frame">
+                    <img src="../images/uu dai 2.jpg" alt="product">
+                </div>
+                <div class="dtud-p-brand">LA ROCHE-POSAY</div>
+                <div class="dtud-p-name">Kem Chống Nắng Kiểm Soát Nhờn Anthelios XL</div>
+                <div class="dtud-p-stars">★★★★☆ <span style="color:#999; font-weight:normal;">4.6</span></div>
+                <div class="dtud-price-group">
+                    <span class="dtud-price-now">472,000</span>
+                    <span class="dtud-price-old">999.000</span>
+                    <span class="dtud-sale-tag">-20%</span>
+                </div>
+            </a>
+
+            <a href="103.html" class="dtud-product-card">
+                <div class="dtud-img-frame"><img src="../images/uu dai 3.jpg"></div>
+                <div class="dtud-p-brand">GARNIER</div>
+                <div class="dtud-p-name">Kem Dưỡng Ẩm Vitamin C Dry Touch Cream</div>
+                <div class="dtud-p-stars">★★★★☆ <span style="color:#999;">4.0</span></div>
+                <div class="dtud-price-group">
+                    <span class="dtud-price-now">127,000</span>
+                    <span class="dtud-price-old">259.000</span>
+                    <span class="dtud-sale-tag">-25%</span></div>
+            </a>
+
+            <a href="104.html" class="dtud-product-card">
+                <div class="dtud-img-frame"><img src="../images/uu dai4.jpg"></div>
+                <div class="dtud-p-brand">SẮC NGỌC KHANG</div>
+                <div class="dtud-p-name">Nước Uống Collagen Dipeptide Sáng Da</div>
+                <div class="dtud-p-stars">★★★★★ <span style="color:#999;">5</span></div>
+                <div class="dtud-price-group">
+                    <span class="dtud-price-now">576,000</span>
+                    <span class="dtud-price-old">799.000</span>
+                    <span class="dtud-sale-tag">-20%</span></div>
+            </a>
+
+            <a href="105.html" class="dtud-product-card">
+                <div class="dtud-img-frame"><img src="../images/uu dai 5.jpg"></div>
+                <div class="dtud-p-brand">LEMONADE</div>
+                <div class="dtud-p-name">Chì Kẻ Mày Want It Got It 2g+2ml</div>
+                <div class="dtud-p-stars">★★★★★ <span style="color:#999;">5</span></div>
+                <div class="dtud-price-group">
+                    <span class="dtud-price-now">167,000</span>
+                    <span class="dtud-price-old">299.000</span>
+                    <span class="dtud-sale-tag">-15%</span></div>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!--FLASHSALE-->
+<style>
+    :root {
+        --cam-guardian: #ff6b00;
+        --cam-nhat: #fff5ed;
+        --den-timer: #1a1a1a;
+    }
+
+    /* Khung chứa tổng */
+    .fs-wrapper {
+        background-color: var(--cam-nhat);
+        border: 2px solid var(--cam-guardian);
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        padding: 20px;
+        max-width: 1200px;
+        margin: 20px auto;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Thanh tiêu đề & Bộ đếm giờ */
+    .fs-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .fs-title {
+        color: var(--cam-guardian);
+        font-size: 26px;
+        font-weight: 800;
+    }
+
+    .fs-timer-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: bold;
+    }
+
+    .timer-box {
+        background: var(--den-timer);
+        color: white;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 18px;
+        min-width: 40px;
+        text-align: center;
+    }
+
+    /* Slider sản phẩm */
+    .fs-slider-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .fs-product-list {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 10px 5px;
+        /* Ẩn thanh cuộn cho mọi trình duyệt */
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .fs-product-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Nút bấm điều hướng */
+    .nav-btn {
+        background: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        cursor: pointer;
+        position: absolute;
+        z-index: 10;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        color: var(--cam-guardian);
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+        background: var(--cam-guardian);
+        color: white;
+    }
+
+    .btn-prev { left: -15px; }
+    .btn-next { right: -15px; }
+
+    /* Thẻ sản phẩm - Đã thu hẹp khoảng cách */
+    .fs-card {
+        min-width: 220px;
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        border: 1px solid #eee;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        position: relative;
+        transition: 0.3s;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .fs-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .fs-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: contain;
+        margin-bottom: 5px;
+    }
+
+    .fs-card h4 {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.3;
+        margin-bottom: 10px;
+        height: 36px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    /* Phần giá tiền sát nhau */
+    .price-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .old-price {
+        color: #aaa;
+        text-decoration: line-through;
+        font-size: 13px;
+    }
+
+    .new-price {
+        color: #e02020;
+        font-weight: 800;
+        font-size: 19px;
+    }
+
+    .sale-badge {
+        background: #ff4d4d;
+        color: white;
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 1;
+    }
+</style>
+
+ <section id="flash-sale">
+    <!-- sản phẩm flash sale -->
+</section> 
+
+<div class="fs-wrapper">
+    <div class="fs-header">
+        <div class="fs-title">⚡ FLASH SALE</div>
+        <div class="fs-timer-container">
+            <div class="timer-box" id="fs-h">02</div> :
+            <div class="timer-box" id="fs-m">45</div> :
+            <div class="timer-box" id="fs-s">12</div>
+        </div>
+        <a href="Khuyenmai.html" style="color: var(--cam-guardian); text-decoration: none; font-weight: bold; font-size: 14px;">Xem tất cả ></a>
+    </div>
+
+
+    <div class="fs-slider-container">
+        <button class="nav-btn btn-prev" onclick="fsScroll(-1)">❮</button>
+        
+        <div class="fs-product-list" id="fs-slider-list">
+            <a href="product-detail.html?id=36" class="fs-card">
+                <div class="sale-badge">-25%</div>
+                <img src="../images/SP1.1.JPG" alt="SP1">
+                <h4>Sữa Tắm Guardian Hương Hoa Anh Đào 1000ml</h4>
+                <div class="price-group">
+                    <span class="old-price">180.000đ</span>
+                    <span class="new-price">135.000đ</span>
+                </div>
+            </a>
+            
+            <a href="112.html" class="fs-card">
+                <div class="sale-badge">-30%</div>
+                <img src="../images/SP2.1.jpg" alt="SP2">
+                <h4>Nước Tẩy Trang Micellar Làm Sạch Sâu 400ml</h4>
+                <div class="price-group">
+                    <span class="old-price">250.000đ</span>
+                    <span class="new-price">175.000đ</span>
+                </div>
+            </a>
+
+            <a href="113.html" class="fs-card">
+                <div class="sale-badge">-50%</div>
+                <img src="../images/SP3.jpg" alt="SP3">
+                <h4>Mặt Nạ Giấy Dưỡng Ẩm Chiết Xuất Tràm Trà</h4>
+                <div class="price-group">
+                    <span class="old-price">30.000đ</span>
+                    <span class="new-price">15.000đ</span>
+                </div>
+            </a>
+
+            <a href="114.html" class="fs-card">
+                <div class="sale-badge">-15%</div>
+                <img src="../images/SP4.JPG" alt="SP4">
+                <h4>Kem Chống Nắng SPF50+ Bảo Vệ Da Toàn Diện</h4>
+                <div class="price-group">
+                    <span class="old-price">320.000đ</span>
+                    <span class="new-price">272.000đ</span>
+                </div>
+            </a>
+
+            <a href="115.html" class="fs-card">
+                <div class="sale-badge">-20%</div>
+                <img src="../images/SP5.JPG" alt="SP5">
+                <h4>Son Dưỡng Môi Cấp Ẩm Chuyên Sâu 24h</h4>
+                <div class="price-group">
+                    <span class="old-price">85.000đ</span>
+                    <span class="new-price">68.000đ</span>
+                </div>
+            </a>
+        </div>
+
+        <button class="nav-btn btn-next" onclick="fsScroll(1)">❯</button>
+    </div>
+</div>
+
+<script>
+    // Hàm trượt slider
+    function fsScroll(direction) {
+        const slider = document.getElementById('fs-slider-list');
+        const scrollStep = 235; // Khoảng cách trượt (độ rộng thẻ + gap)
+        slider.scrollLeft += direction * scrollStep;
+    }
+
+    // Bộ đếm ngược thời gian giả lập
+    let fsTime = 8500; 
+    setInterval(() => {
+        if(fsTime <= 0) return;
+        fsTime--;
+        let h = Math.floor(fsTime / 3600);
+        let m = Math.floor((fsTime % 3600) / 60);
+        let s = fsTime % 60;
+        document.getElementById('fs-h').innerText = h < 10 ? '0'+h : h;
+        document.getElementById('fs-m').innerText = m < 10 ? '0'+m : m;
+        document.getElementById('fs-s').innerText = s < 10 ? '0'+s : s;
+    }, 1000);
+</script>
+
+
+
+<!--DẢI MÀU CẦU VỒNG-->
+<style>
+    :root {
+        --cam-guardian-dam: #e66000;
+        /* Dải màu cầu vồng mờ cho nền */
+        --rainbow-bg: linear-gradient(90deg, 
+            rgba(255, 0, 0, 0.05) 0%, 
+            rgba(255, 154, 0, 0.05) 10%, 
+            rgba(208, 222, 33, 0.05) 20%, 
+            rgba(79, 220, 74, 0.05) 30%, 
+            rgba(63, 218, 216, 0.05) 40%, 
+            rgba(47, 201, 226, 0.05) 50%, 
+            rgba(28, 127, 238, 0.05) 60%, 
+            rgba(95, 21, 242, 0.05) 70%, 
+            rgba(186, 12, 248, 0.05) 80%, 
+            rgba(251, 7, 217, 0.05) 90%, 
+            rgba(255, 0, 0, 0.05) 100%);
+    }
+
+    .rainbow-brands {
+        padding: 60px 0;
+        /* Áp dụng dải cầu vồng vào background */
+        background: white; 
+        background-image: var(--rainbow-bg);
+        text-align: center;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        position: relative;
+    }
+
+    /* Hiệu ứng quầng sáng cầu vồng tròn ở giữa */
+    .rainbow-brands::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        height: 80%;
+        background: radial-gradient(circle, rgba(255,107,0,0.1) 0%, rgba(255,255,255,0) 70%);
+        z-index: 0;
+    }
+
+    .rainbow-brands h2 {
+    color: #1a164a;
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+
+    font-family: 'Playfair Display', serif; /* 👈 font chảnh */
+    letter-spacing: 2px; /* giãn chữ cho sang */
+}
+
+    .slider-wrapper {
+        position: relative;
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        z-index: 1;
+    }
+
+    .brand-arc-track {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 50px 100px; 
+        scrollbar-width: none;
+        align-items: flex-end;
+    }
+
+    .brand-arc-track::-webkit-scrollbar { display: none; }
+
+    /* Thẻ thương hiệu nhỏ gọn */
+    .brand-card {
+        min-width: 170px; 
+        text-decoration: none;
+        position: relative;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Độ nhấp nhô vòng cung */
+    .brand-card:nth-child(1), .brand-card:nth-child(7) { transform: translateY(50px) rotate(-8deg); }
+    .brand-card:nth-child(2), .brand-card:nth-child(6) { transform: translateY(25px) rotate(4deg); }
+    .brand-card:nth-child(3), .brand-card:nth-child(5) { transform: translateY(10px) rotate(-3deg); }
+    .brand-card:nth-child(4) { transform: translateY(0) rotate(0deg); }
+
+    .brand-img-box {
+        width: 100%;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 2px solid #fff; /* Viền trắng cho nổi trên nền cầu vồng */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .brand-img-box img {
+        width: 100%;
+        height: 230px; 
+        object-fit: cover;
+        display: block;
+    }
+
+    .brand-badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        z-index: 3;
+    }
+
+    .brand-badge img { width: 70%; object-fit: contain; }
+
+    .brand-card:hover {
+        transform: translateY(-25px) rotate(0deg) scale(1.1) !important;
+        z-index: 10;
+    }
+
+    /* Nút bấm Cam Đậm */
+    .nav-arrow {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        background: white;
+        border: 1px solid var(--cam-guardian-dam);
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        cursor: pointer;
+        z-index: 20;
+        color: var(--cam-guardian-dam);
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .nav-arrow:hover { background: var(--cam-guardian-dam); color: white; }
+    .arrow-L { left: 15px; }
+    .arrow-R { right: 15px; }
+    .brand-badge {
+    width: 60px;         /* chỉnh size */
+    height: 60px;
+    border-radius: 50%;  /* 👈 tạo khung tròn */
+    overflow: hidden;    /* 👈 cắt ảnh theo hình tròn */
+}
+
+.brand-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* 👈 ảnh không méo */
+}
+
+.brand-img-box {
+    width: 170px;      /* kích thước khung */
+    height: 230px;
+    overflow: hidden;  /* cắt phần dư */
+    border-radius: 10px; /* bo góc cho đẹp (tuỳ) */
+}
+
+.brand-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* 👈 QUAN TRỌNG NHẤT */
+}
+</style>
+
+<section class="rainbow-brands">
+    <h2>TOP THƯƠNG HIỆU NỔI BẬT</h2>
+
+    <div class="slider-wrapper">
+        <button class="nav-arrow arrow-L" onclick="moveArc(-1)">❮</button>
+        
+        <div class="brand-arc-track" id="arcTrack">
+            <a href="7.html" class="brand-card">
+                <div class="brand-badge"><img src="../images/CARY LOGO.jpg" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/caryophyy.jpg" alt="img"></div>
+            </a>
+            <a href="131.html" class="brand-card">
+                <div class="brand-badge"><img src="../images/COLORKEY.png" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/corlorkeyyy2.jpg" alt="img"></div>
+            </a>
+            <a href="product-detail.html?id=23" class="brand-card">
+                <div class="brand-badge"><img src="../images/3ce (1).jpg" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/3ceeeee.jpg" alt="img"></div>
+            </a>
+            <a href="product-detail.html?id=17" class="brand-card">
+                <div class="brand-badge"><img src="../imageS/logo_cocoon.jpg" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/cocoon.jpg" alt="img"></div>
+            </a>
+            <a href="2.html" class="brand-card">
+                <div class="brand-badge"><img src="../images/dasique.jpg" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/DASIBRAND.JPG" alt="img"></div>
+            </a>
+            <a href="8.html" class="brand-card">
+                <div class="brand-badge"><img src="../images/emie.jpg" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/emieeeee.jpg" alt="img"></div>
+            </a>
+            <a href="product-detail.html?id=17" class="brand-card">
+                <div class="brand-badge"><img src="../images/bl.jpg" alt="logo"></div>
+                <div class="brand-img-box"><img src="../images/BROU.jpg" alt="img"></div>
+            </a>
+        </div>
+
+        <button class="nav-arrow arrow-R" onclick="moveArc(1)">❯</button>
+    </div>
+</section>
+
+<script>
+    function moveArc(direction) {
+        const track = document.getElementById('arcTrack');
+        track.scrollLeft += direction * 220;
+    }
+</script>
+
+<!--TOP SP BÁN CHẠY-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Guardian - Top Best Sellers</title>
+    <style>
+        :root {
+            --cam-guardian: #ff6b00;
+            --cam-nhat: #fff5ed;
+            --chu-den: #1a164a;
+        }
+
+        body { font-family: Arial, sans-serif; background: #fdfdfd; padding: 20px; margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* --- 1. SỬA DANH MỤC THÀNH LINK --- */
+        .tabs { 
+            display: flex; justify-content: center; gap: 20px; 
+            border-bottom: 1px solid #eee; padding-bottom: 10px; list-style: none; 
+        }
+        
+        .tab-item a { 
+            text-decoration: none; /* Bỏ gạch chân */
+            font-size: 13px; 
+            font-weight: bold; 
+            color: var(--mau-xam); 
+            text-transform: uppercase; 
+            padding: 5px 0;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        /* Hiệu ứng khi di chuột vào tên danh mục */
+        .tab-item a:hover { color: var(--cam-guardian); }
+
+        /* Danh mục đang được chọn (Active) */
+        .tab-item.active a { 
+            color: var(--cam-guardian); 
+            border-bottom: 3px solid var(--cam-guardian); 
+        }
+        
+        /* 1. TIÊU ĐỀ & TABS */
+        .section-header { text-align: center; margin-bottom: 30px; }
+        .section-title {
+    color: var(--chu-den);
+    font-size: 35px; /* to hơn cho sang */
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+
+    font-family: 'Playfair Display', serif; /* 👈 font chảnh */
+    letter-spacing: 2px; /* giãn chữ */
+}
+        
+        .tabs { display: flex; justify-content: center; gap: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; list-style: none; }
+        .tab-item { cursor: pointer; font-size: 13px; font-weight: bold; color: #666; text-transform: uppercase; padding: 5px 0; }
+        .tab-item.active { color: var(--cam-guardian); border-bottom: 3px solid var(--cam-guardian); }
+
+        /* 2. BỐ CỤC CHÍNH (GRID) */
+        .best-seller-grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; margin-top: 20px; }
+
+        .side-banner { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; }
+        .side-banner img { width: 100%; height: 100%; object-fit: cover; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+        /* 3. THẺ SẢN PHẨM - CHUYỂN THÀNH THẺ <a> */
+        .card { 
+            background: #fff; 
+            border: 1px solid #eee; 
+            border-radius: 10px; 
+            padding: 12px; 
+            transition: 0.3s; 
+            position: relative;
+            display: block; /* Ép thẻ a chiếm hết không gian khung */
+            text-decoration: none; /* Bỏ gạch chân link */
+            color: inherit; /* Giữ màu chữ nguyên bản */
+        }
+        .card:hover { 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            border-color: var(--cam-guardian);
+        }
+
+        .img-box { width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .hover-btn { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: var(--cam-guardian); color: white; padding: 8px 15px; 
+            border-radius: 5px; font-weight: bold; font-size: 12px; display: none;
+        }
+        .card:hover .hover-btn { display: block; }
+
+        .p-brand { font-size: 11px; color: #999; font-weight: bold; margin-top: 10px; text-transform: uppercase; }
+        .p-name { font-size: 13px; height: 36px; overflow: hidden; margin: 8px 0; line-height: 1.4; color: #333; }
+        .p-price-row { display: flex; align-items: center; gap: 5px; }
+        .new-price { color: #ee2624; font-weight: bold; font-size: 16px; }
+        .old-price { color: #999; text-decoration: line-through; font-size: 12px; }
+        .discount { background: #ee2624; color: white; font-size: 10px; padding: 2px 5px; border-radius: 3px; }
+
+        .p-footer { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+        .rating { background: #ee2624; color: white; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+        .progress-bar { flex: 1; height: 12px; background: #ffebeb; border-radius: 10px; position: relative; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #ff8c00, #ff0000); width: 60%; }
+        .progress-text { position: absolute; width: 100%; text-align: center; color: white; font-size: 9px; line-height: 12px; font-weight: bold; }
+
+        .btn-more { display: block; width: 150px; margin: 30px auto; padding: 10px; text-align: center; border: 1px solid var(--cam-guardian); border-radius: 20px; color: var(--cam-guardian); font-weight: bold; text-decoration: none; transition: 0.3s; }
+        .btn-more:hover { background: var(--cam-guardian); color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="section-header">
+        <h2 class="section-title">Top Sản Phẩm Bán Chạy</h2>
+    </div>
+
+    <div class="best-seller-grid">
+        <div class="side-banner">
+            <img src="../images/BANNER DOC.png" alt="Banner Top">
+        </div>
+
+        <div class="product-grid">
+            <a href="131.html" class="card">
+                <div class="img-box">
+                    <img src="../images/banchay.jpg" alt="sp">
+                    
+                </div>
+                <div class="p-brand">COLORKEY</div>
+                <div class="p-name">Mặt Nạ Dưỡng Sáng Da Colorkey Luminous Facial Mask</div>
+                <div class="p-price-row">
+                    <span class="new-price">10.000đ</span>
+                    <span class="old-price">15.000đ</span>
+                    <span class="discount">-33%</span>
+                </div>
+                <div class="p-footer">
+                    <span class="rating">4.0 ★</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                        <div class="progress-text">Đã bán 150k</div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="132.html" class="card">
+                <div class="img-box"><img src="../images/banchay 2.1.jpg" alt="sp"></div>
+                <div class="p-brand">MEDIHEAL</div>
+                <div class="p-name">Mặt Nạ Dưỡng Da Mediheal Essential Mask 24ml</div>
+                <div class="p-price-row">
+                    <span class="new-price">23.000đ</span>
+                    <span class="old-price">35.000đ</span>
+                    <span class="discount">-35%</span>
+                </div>
+                <div class="p-footer">
+                    <span class="rating">4.3 ★</span>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 80%"></div><div class="progress-text">Đã bán 26k</div></div>
+                </div>
+            </a>
+
+            <a href="133.html" class="card">
+                <div class="img-box"><img src="../images/wonjin.jpg" alt="sp"></div>
+                <div class="p-brand">COLORKEY</div>
+                <div class="p-name">Mặt Nạ Tái Tạo Da Wonjin Mask</div>
+                <div class="p-price-row"><span class="new-price">10.000đ</span><span class="old-price">15.000đ</span></div>
+                <div class="p-footer"><span class="rating">3.2 ★</span><div class="progress-bar"><div class="progress-fill" style="width:40%"></div><div class="progress-text">Đã bán 10k</div></div></div>
+            </a>
+            
+            <a href="134.html" class="card">
+                <div class="img-box"><img src="../images/tori.jpg" alt="sp"></div>
+                <div class="p-brand">TORIDEN</div>
+                <div class="p-name">Mặt Nạ Cấp Ẩm Toriden Dive-In Mask</div>
+                <div class="p-price-row"><span class="new-price">45.000đ</span></div><span class="old-price">55.000</span>
+                <div class="p-footer"><span class="rating">4.8 ★</span><div class="progress-bar"><div class="progress-fill" style="width:90%"></div><div class="progress-text">Đã bán 5k</div></div></div>
+            </a>
+            
+            <a href="135.html" class="card">
+                <div class="img-box"><img src="../images/bano.jpg" alt="sp"></div>
+                <div class="p-brand">BANOBAGI</div>
+                <div class="p-name">Mặt Nạ Vitamin Banobagi Jelly Mask</div>
+                <div class="p-price-row"><span class="new-price">18.000đ</span><span class="old-price">25.000đ</span></div>
+                <div class="p-footer"><span class="rating">4.5 ★</span><div class="progress-bar"><div class="progress-fill" style="width:75%"></div><div class="progress-text">Đã bán 12k</div></div></div>
+            </a>
+            
+            <a href="136.html" class="card">
+                <div class="img-box"><img src="../images/luvum.jpg" alt="sp"></div>
+                <div class="p-brand">LUVUM</div>
+                <div class="p-name">Mặt Nạ Rau Má Luvum Calming Gel Mask</div>
+                <div class="p-price-row"><span class="new-price">65.000đ</span><span class="old-price">95.000đ</span></div>
+                <div class="p-footer"><span class="rating">2.0 ★</span><div class="progress-bar"><div class="progress-fill" style="width:20%"></div><div class="progress-text">Đã bán 1k</div></div></div>
+            </a>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn-more">Xem tất cả ></a>
+</div>
+
+</body>
+<style>
+    /* Nút tròn nhỏ (Floating Button) */
+    #thuecom-trigger {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 65px;
+        height: 65px;
+        background-color: #ff8800; /* Màu cam đặc trưng */
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 136, 0, 0.5);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #thuecom-trigger:hover {
+        transform: scale(1.1);
+        background-color: #e67a00;
+    }
+
+    #thuecom-trigger img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Lớp nền mờ che toàn màn hình */
+    .thuecom-overlay {
+        display: none; /* Mặc định ẩn */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(3px);
+        z-index: 10000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Khung chứa ảnh Popup */
+    .thuecom-content {
+        position: relative;
+        max-width: 420px;
+        width: 90%;
+        animation: thuecomPop 0.5s ease-out;
+    }
+
+    .thuecom-img {
+        width: 100%;
+        border-radius: 15px;
+        border: 5px solid #ff8800;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        cursor: pointer;
+    }
+
+    /* Nút đóng (X) */
+    .thuecom-close {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        background: #ff8800;
+        color: white;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+        border: 2px solid #fff;
+    }
+
+    @keyframes thuecomPop {
+        0% { transform: scale(0.7); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+
+<div id="thuecom-trigger" onclick="toggleThuecomPopup()">
+    <img src="https://cdn-icons-png.flaticon.com/512/3081/3081840.png" alt="Promo">
+</div>
+
+<div id="thuecom-popup" class="thuecom-overlay">
+    <div class="thuecom-content">
+        <span class="thuecom-close" onclick="toggleThuecomPopup()">&times;</span>
+        <a href="index.html">
+            <img src="khuyenmai.jpg" 
+                 class="thuecom-img" alt="Banner Khuyến Mãi">
+        </a>
+    </div>
+</div>
+
+<script>
+    function toggleThuecomPopup() {
+        const popup = document.getElementById('thuecom-popup');
+        const isVisible = popup.style.display === 'flex';
+        popup.style.display = isVisible ? 'none' : 'flex';
+        
+        // Chặn cuộn trang khi đang mở popup
+        document.body.style.overflow = isVisible ? 'auto' : 'hidden';
+    }
+</script>
+</html>
+
+
+
+<!--FOOTER-->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Cột 1: Logo + thông tin -->
+        <div class="footer-col company">
+            <img src="../images/LOGO.png" alt="Guardian" class="logo">
+
+            <p><b>CÔNG TY TNHH MTV THƯƠNG MẠI <BR> VÀ ĐẦU TƯ LIÊN Á CHÂU</b></p>
+            <p>Giấy chứng nhận đăng ký doanh <BR> nghiệp số 0310618188</p>
+            <p>Tự sở chính: L2-VP-01, 346 Bến Vân Đồn, TP.HCM</p>
+            <p>Hotline: <span class="hotline">19004449</span></p>
+
+            
+        </div>
+
+        <!-- Cột 2: mạng xã hội + app -->
+        <div class="footer-col social">
+            <h3>Theo dõi chúng tôi</h3>
+            <div class="social-icons">
+
+    <div class="social-icons">
+    <a href="https://www.facebook.com/guardianvn" target="_blank">
+        <img src="../images/FB.JPG">
+    </a>
+
+    <a href="https://www.instagram.com/guardianvn" target="_blank">
+        <img src="../images/IG.JPG">
+    </a>
+
+    <a href="https://www.youtube.com/@guardianvietnam" target="_blank">
+        <img src="../images/YT.JPG">
+    </a>
+
+    <a href="https://www.tiktok.com/@guardianvietnam" target="_blank">
+        <img src="../images/TT.jpg">
+    </a>
+</div>
+
+</div>
+
+            <h3>Tải App Ngay</h3>
+            <img src="../images/QR.JPG" class="qr">
+
+            <div class="app">
+                <a href="#"><img src="../images/ggplay_logo.png"></a>
+                <a href="#"><img src="../images/appstore.png"></a>
+            </div>
+        </div>
+
+        <!-- Cột 3 -->
+        <div class="footer-col">
+            <h3>Về chúng tôi</h3>
+            <ul>
+                <li><a href="Trangtv.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="lien-he.html">Địa chỉ cửa hàng</a></li>
+            </ul>
+        </div>
+
+        <!-- Cột 4 -->
+        <div class="footer-col">
+            <h3>Chính sách</h3>
+            <ul>
+                <li><a href="chinhsach.html">Chính sách và quy định chung</a></li>
+                <li><a href="chinhsach.html">Quy định thanh toán</a></li>
+                <li><a href="chinhsach.html">Chính sách vận chuyển</a></li>
+                <li><a href="chinhsach.html">Chính sách đổi trả</a></li>
+                <li><a href="chinhsach.html">Bảo mật thông tin</a></li>
+                <li><a href="chinhsach.html">Hướng dẫn mua hàng</a></li>
+                <li><a href="chinhsach.html">Xuất hóa đơn</a></li>
+                <li><a href="chinhsach.html">Điều khoản sử dụng</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+<STYLE>
+    .footer{
+    background:#f3f3f3;
+    padding:40px 0;
+    font-family:Arial;
+}
+
+.footer-container{
+    width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+}
+
+.footer-col{
+    width:25%;
+}
+
+.footer-col h3{
+    margin-bottom:15px;
+}
+
+.footer-col ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-col ul li{
+    margin:8px 0;
+}
+
+.footer-col ul li a{
+    text-decoration:none;
+    color:#333;
+}
+
+.footer-col ul li a:hover{
+    color:orange;
+}
+
+.logo{
+    width:140px;
+    margin-bottom:10px;
+}
+
+.social-icons img{
+    width:28px;
+    margin-right:10px;
+}
+
+.qr{
+    width:100px;
+    margin:10px 0;
+}
+
+.app img{
+    width:120px;
+    margin:5px 0;
+}
+
+.hotline{
+    color:orange;
+    font-weight:bold;
+}
+
+.bct{
+    width:180px;
+    margin-top:10px;
+}
+
+.social-icons{
+    display:flex;
+    gap:10px;
+}
+
+.social-icons img{
+    width:30px;
+}
+</STYLE>
+<div id="cartModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-[100]">
+        <div class="bg-white w-full max-w-md mx-4 rounded-3xl overflow-hidden">
+            <div class="bg-green-500 text-white p-6">
+                <h2 class="text-2xl font-bold">Giỏ hàng của bạn</h2>
+            </div>
+            <div class="p-6" id="cartContent">
+                <p class="text-center text-gray-400 py-10">Giỏ hàng trống</p>
+            </div>
+            <div class="p-6 border-t">
+                <button onclick="toggleCart()" 
+                        class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-bold">
+                    ĐÓNG
+                </button>
+            </div>
+        </div>
+    </div>
+
+        <div class="container" id="account-user">
+            <div class="main-account">
+                <div class="main-account-header">
+                    <h3>Thông tin tài khoản của bạn</h3>
+                    <p>Quản lý thông tin để bảo mật tài khoản</p>
+                </div>
+                <div class="main-account-body">
+                    <div class="main-account-body-col">
+                        <form action="" class="info-user">
+                            <div class="form-group">
+                                <label for="infoname" class="form-label">Họ và tên</label>
+                                <input class="form-control" type="text" name="infoname" id="infoname" placeholder="">
+                            </div>
+                            <div class="form-group">
+                                <label for="infophone" class="form-label">Số điện thoại</label>
+                                <input class="form-control" type="text" name="infophone" id="infophone" disabled="true"
+                                    placeholder="">
+                            </div>
+                            <div class="form-group">
+                                <label for="infoemail" class="form-label">Email</label>
+                                <input class="form-control" type="email" name="infoemail" id="infoemail"
+                                    placeholder="Thêm địa chỉ email của bạn">
+                                <span class="inforemail-error form-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="infoaddress" class="form-label">Địa chỉ</label>
+                                <input class="form-control" type="text" name="infoaddress" id="infoaddress"
+                                    placeholder="Thêm địa chỉ giao hàng của bạn">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="main-account-body-col">
+                        <form action="" class="change-password">
+                            <div class="form-group">
+                                <label for="" class="form-label w60">Mật khẩu hiện tại</label>
+                                <input class="form-control" type="password" name="" id="password-cur-info"
+                                    placeholder="Nhập mật khẩu hiện tại">
+                                <span class="password-cur-info-error form-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="" class="form-label w60">Mật khẩu mới </label>
+                                <input class="form-control" type="password" name="" id="password-after-info"
+                                    placeholder="Nhập mật khẩu mới">
+                                <span class="password-after-info-error form-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="" class="form-label w60">Xác nhận mật khẩu mới</label>
+                                <input class="form-control" type="password" name="" id="password-comfirm-info"
+                                    placeholder="Nhập lại mật khẩu mới">
+                                <span class="password-after-comfirm-error form-message"></span>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="main-account-body-row">
+                        <div>
+                            <button id="save-info-user" onclick="changeInformation()"><i
+                                    class="fa-regular fa-floppy-disk"></i> Lưu thay đổi</button>
+                        </div>
+                        <div>
+                            <button id="save-password" onclick="changePassword()"><i class="fa-regular fa-key"></i> Đổi
+                                mật khẩu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container" id="order-history">
+            <div class="main-account">
+                <div class="main-account-header">
+                    <h3>Quản lý đơn hàng của bạn</h3>
+                    <p>Xem chi tiết, trạng thái của những đơn hàng đã đặt.</p>
+                </div>
+                <div class="main-account-body">
+                    <div class="order-history-section">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal product-detail">
+        <button class="modal-close close-popup"><i class="fa-thin fa-xmark"></i></button>
+        <div class="modal-container mdl-cnt" id="product-detail-content">
+        </div>
+    </div>
+    <div class="modal signup-login">
+        <div class="modal-container">
+            <button class="form-close" onclick="closeModal()"><i class="fa-regular fa-xmark"></i></button>
+            <div class="forms mdl-cnt">
+                <div class="form-content sign-up">
+                    <h3 class="form-title">
+                        Đăng ký tài khoản
+                    </h3>
+                    <p class="form-description">Đăng ký thành viên để mua hàng và nhận những ưu đãi đặc biệt từ chúng
+                        tôi </p>
+                    <form action="" class="signup-form">
+                        <div class="form-group">
+                            <label for="fullname" class="form-label">Tên đầy đủ</label>
+                            <input id="fullname" name="fullname" type="text" placeholder="VD: Nhật Sinh"
+                                class="form-control">
+                            <span class="form-message-name form-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Số điện thoại</label>
+                            <input id="phone" name="phone" type="text" placeholder="Nhập số điện thoại"
+                                class="form-control">
+                            <span class="form-message-phone form-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input id="password" name="password" type="password" placeholder="Nhập mật khẩu"
+                                class="form-control">
+                            <span class="form-message-password form-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="password_confirmation" class="form-label">Nhập lại mật khẩu</label>
+                            <input id="password_confirmation" name="password_confirmation"
+                                placeholder="Nhập lại mật khẩu" type="password" class="form-control">
+                            <span class="form-message-password-confi form-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <input class="checkbox" name="checkbox" required="" type="checkbox" id="checkbox-signup">
+                            <label for="checkbox-signup" class="form-checkbox"><a href="#"
+                                    title="chính sách trang web" target="_blank">Tôi đồng ý với chính sách trang web</a></label>
+                            <p class="form-message-checkbox form-message"></p>
+                        </div>
+                        <button class="form-submit" id="signup-button">Đăng ký</button>
+                    </form>
+                    <p class="change-login">Bạn đã có tài khoản ? <a href="javascript:;" class="login-link">Đăng nhập
+                            ngay</a></p>
+                </div>
+                <div class="form-content login">
+                    <h3 class="form-title">Đăng nhập tài khoản</h3>
+                    <p class="form-description">Đăng nhập thành viên để mua hàng và nhận những ưu đãi đặc biệt từ chúng
+                        tôi</p>
+                    <form action="" class="login-form">
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Số điện thoại</label>
+                            <input id="phone-login" name="phone" type="text" placeholder="Nhập số điện thoại"
+                                class="form-control">
+                            <span class="form-message phonelog"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input id="password-login" name="password" type="password" placeholder="Nhập mật khẩu"
+                                class="form-control">
+                            <span class="form-message-check-login form-message"></span>
+                        </div>
+                        <button class="form-submit" id="login-button">Đăng nhập</button>
+                    </form>
+                    <p class="change-login">Bạn chưa có tài khoản ? <a href="javascript:;" class="signup-link">Đăng kí
+                            ngay</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-cart">
+        <div class="cart-container">
+            <div class="cart-header">
+                <h3 class="cart-header-title"><i class="fa-light fa-basket-shopping"></i> Giỏ hàng</h3>
+                <button class="cart-close" onclick="closeCart()"><i class="fa-sharp fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="cart-body">
+                <div class="gio-hang-trong">
+                    <i class="fa-thin fa-cart-xmark"></i>
+                    <p>Không có sản phẩm nào trong giỏ hàng của bạn</p>
+                </div>
+                <ul class="cart-list">
+                </ul>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-price">
+                    <p class="text-tt">Tổng tiền:</p>
+                    <p class="text-price">0đ</p>
+                </div>
+                <div class="cart-footer-payment">
+                    <button class="them-mon"><i class="fa-regular fa-plus"></i> Thêm món</button>
+                    <button class="thanh-toan disabled">Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal detail-order">
+        <div class="modal-container mdl-cnt">
+            <h3 class="modal-container-title">Thông tin đơn hàng</h3>
+            <button class="form-close" onclick="closeModal()"><i class="fa-regular fa-xmark"></i></button>
+            <div class="detail-order-content">
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="back-to-top">
+        <a href="#"><i class="fa-regular fa-arrow-up"></i></a>
+    </div>
+    <div class="checkout-page">
+        <div class="checkout-header">
+            <div class="checkout-return">
+                <button onclick="closecheckout()"><i class="fa-regular fa-chevron-left"></i></button>
+            </div>
+            <h2 class="checkout-title">Thanh toán</h2>
+        </div>
+        <main class="checkout-section container">
+            <div class="checkout-col-left">
+                <div class="checkout-row">
+                    <div class="checkout-col-title">
+                        Thông tin đơn hàng
+                    </div>
+                    <div class="checkout-col-content">
+                        <div class="content-group">
+                            <p class="checkout-content-label">Hình thức giao nhận</p>
+                            <div class="checkout-type-order">
+                                <button class="type-order-btn active" id="giaotannoi">
+                                    <i class="fa-duotone fa-moped"
+                                        style="--fa-secondary-opacity: 1.0; --fa-primary-color: dodgerblue; --fa-secondary-color: #ffb100;"></i>
+                                    Giao tận nơi
+                                </button>
+                                <button class="type-order-btn" id="tudenlay">
+                                    <i class="fa-duotone fa-box-heart"
+                                        style="--fa-secondary-opacity: 1.0; --fa-primary-color: pink; --fa-secondary-color: palevioletred;"></i>
+                                    Tự đến lấy
+                                </button>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <p class="checkout-content-label">Ngày giao hàng</p>
+                            <div class="date-order">
+                            </div>
+                        </div>
+                        <div class="content-group chk-ship" id="giaotannoi-group">
+                            <p class="checkout-content-label">Thời gian giao hàng</p>
+                            <div class="delivery-time">
+                                <input type="radio" name="giaongay" id="giaongay" class="radio">
+                                <label for="giaongay">Giao ngay khi xong</label>
+                            </div>
+                            <div class="delivery-time">
+                                <input type="radio" name="giaongay" id="deliverytime" class="radio">
+                                <label for="deliverytime">Giao vào giờ</label>
+                                <select class="choise-time">
+                                    <option data-hours="08" value="08:00" selected="selected">08:00 - 09:00</option>
+
+                                    <option data-hours="09" value="09:00">09:00 - 10:00</option>
+
+                                    <option data-hours="10" value="10:00"> 10:00 - 11:00</option>
+
+                                    <option data-hours="11" value="11:00"> 11:00 - 12:00</option>
+
+                                    <option data-hours="12" value="12:00"> 12:00 - 13:00</option>
+
+                                    <option data-hours="13" value="13:00"> 13:00 - 14:00</option>
+
+                                    <option data-hours="14" value="14:00"> 14:00 - 15:00</option>
+
+                                    <option data-hours="15" value="15:00"> 15:00 - 16:00</option>
+
+                                    <option data-hours="16" value="16:00"> 16:00 - 17:00</option>
+
+                                    <option data-hours="17" value="17:00"> 17:00 - 18:00</option>
+
+                                    <option data-hours="18" value="18:00"> 18:00 - 19:00</option>
+
+                                    <option data-hours="19" value="19:00"> 19:00 - 20:00</option>
+
+                                    <option data-hours="20" value="20:00"> 20:00 - 21:00</option>
+
+                                    <option data-hours="21" value="21:00"> 21:00 - 22:00</option>
+
+                                </select>
+                            </div>
+                        </div>
+                        <div class="content-group" id="tudenlay-group">
+                            <p class="checkout-content-label">Lấy hàng tại chi nhánh</p>
+                            <div class="delivery-time">
+                                <input type="radio" name="chinhanh" id="chinhanh-1" class="radio">
+                                <label for="chinhanh-1">273 An Dương Vương, Phường 3, Quận 5</label>
+                            </div>
+                            <div class="delivery-time">
+                                <input type="radio" name="chinhanh" id="chinhanh-2" class="radio">
+                                <label for="chinhanh-2">04 Tôn Đức Thắng, Phường Bến Nghé, Quận 1</label>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <p class="checkout-content-label">Ghi chú đơn hàng</p>
+                            <textarea type="text" class="note-order" placeholder="Nhập ghi chú"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-row">
+                    <div class="checkout-col-title">
+                        Thông tin người nhận
+                    </div>
+                    <div class="checkout-col-content">
+                        <div class="content-group">
+                            <form action="" class="info-nhan-hang">
+                                <div class="form-group">
+                                    <input id="tennguoinhan" name="tennguoinhan" type="text"
+                                        placeholder="Tên người nhận" class="form-control">
+                                    <span class="form-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <input id="sdtnhan" name="sdtnhan" type="text" placeholder="Số điện thoại nhận hàng"
+                                        class="form-control">
+                                    <span class="form-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <input id="diachinhan" name="diachinhan" type="text" placeholder="Địa chỉ nhận hàng"
+                                        class="form-control chk-ship">
+                                    <span class="form-message"></span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-col-right">
+                <p class="checkout-content-label">Đơn hàng</p>
+                <div class="bill-total" id="list-order-checkout">
+                </div>
+                <div class="bill-payment">
+                    <div class="total-bill-order">
+                    </div>
+                    <div class="policy-note">
+                        Bằng việc bấm vào nút "Đặt hàng", tôi đồng ý với
+                        <a href="#" target="_blank">chính sách hoạt động</a>
+                        của chúng tôi.
+                    </div>
+                </div>
+                <div class="total-checkout">
+                    <div class="text">Tổng tiền</div>
+                    <div class="price-bill">
+                        <div class="price-final" id="checkout-cart-price-final">0</div>
+                    </div>
+                </div>
+                <button class="complete-checkout-btn">Đặt hàng</button>
+            </div>
+        </main>
+
+    </div>
+    <div id="toast"></div>
+    <script src="./js/filter-products.js"></script>
+    <script src="./js/qutri.js"></script>
+    <script src="./js/checkout.js"></script>
+    <script src="./js/toast-message.js"></script>
+    <script src="./js/account-management.js"></script>
+    <script src="./js/product-list.js"></script>
+</body>
+</html>
